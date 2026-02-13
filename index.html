@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salma & Me: Midnight Rituals</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root { --goth-black: #050505; --crimson: #800000; --silver: #b8b8b8; }
+        body { background: var(--goth-black); color: var(--silver); font-family: 'Special Elite', typewriter; margin: 0; padding-bottom: 50px; }
+        
+        .header { height: 40vh; display: flex; flex-direction: column; align-items: center; justify-content: center; border-bottom: 2px solid var(--crimson); text-align: center; }
+        h1 { font-family: 'Cinzel', serif; color: var(--crimson); font-size: 2.2rem; letter-spacing: 4px; margin: 0; }
+
+        .activity-card { background: #111; border: 1px solid #222; margin: 20px; padding: 20px; border-radius: 5px; box-shadow: 0 5px 15px rgba(128,0,0,0.1); }
+        h2 { color: white; font-family: 'Cinzel', serif; font-size: 1.2rem; border-bottom: 1px solid var(--crimson); padding-bottom: 10px; }
+
+        .ritual-btn { background: transparent; border: 1px solid var(--crimson); color: white; padding: 12px; width: 100%; font-family: 'Cinzel', serif; cursor: pointer; margin-top: 15px; }
+        .ritual-btn:active { background: var(--crimson); }
+
+        /* Activity 1: The Flame */
+        #candle { font-size: 50px; transition: 0.5s; filter: grayscale(1); }
+        .lit { filter: grayscale(0) !important; drop-shadow: 0 0 20px orange; }
+
+        /* Activity 2: Fortune Teller */
+        #fortune-text { height: 40px; margin-top: 10px; color: var(--crimson); font-style: italic; }
+
+        /* Activity 3: Music Box */
+        .music-player { background: #000; padding: 10px; border: 1px dashed var(--crimson); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Salma</h1>
+        <p>Our Gothic Date Night</p>
+        <p style="font-size: 0.8rem;">[ February 14th, 2026 ]</p>
+    </div>
+
+    <div class="activity-card">
+        <h2>Activity 1: Light the Eternal Flame</h2>
+        <p>Salma, on the count of three, we both tap the candle at the same time to light our date.</p>
+        <div id="candle" onclick="lightCandle()">🕯️</div>
+        <p id="candle-status">The flame is currently cold.</p>
+    </div>
+
+    <div class="activity-card">
+        <h2>Activity 2: The Oracle</h2>
+        <p>Ask a question about our future together, then tap the rose for your answer.</p>
+        <button class="ritual-btn" onclick="getFortune()">CONSULT THE ROSE</button>
+        <div id="fortune-text"></div>
+    </div>
+
+    <div class="activity-card">
+        <h2>Activity 3: My Vows</h2>
+        <p>Tap a wax seal to reveal a promise I make to you tonight.</p>
+        <button class="ritual-btn" onclick="this.innerText='I promise to always protect your heart.'">📜 Seal #1</button>
+        <button class="ritual-btn" onclick="this.innerText='I promise to never let our spark die.'">📜 Seal #2</button>
+        <button class="ritual-btn" onclick="this.innerText='I promise to be your calm in the dark.'">📜 Seal #3</button>
+    </div>
+
+    <div class="activity-card">
+        <h2>Activity 4: Our Music Box</h2>
+        <p>Play this and let's just talk for 5 minutes while the music flows.</p>
+        <div class="music-player">
+           <p style="font-size: 0.7rem;">(Open Spotify/YouTube and play: "Total Eclipse of the Heart - Goth Version")</p>
+           <button class="ritual-btn" onclick="startDance()">FINISH THE RITUAL</button>
+        </div>
+    </div>
+
+    <script>
+        function lightCandle() {
+            const c = document.getElementById('candle');
+            c.classList.toggle('lit');
+            document.getElementById('candle-status').innerText = "The flame burns for us.";
+            confetti({ particleCount: 50, colors: ['#ff4500', '#ff0000'] });
+        }
+
+        function getFortune() {
+            const fortunes = [
+                "The stars say: Our bond is unbreakable.",
+                "The rose reveals: A grand adventure awaits us.",
+                "The shadows whisper: You are his greatest treasure.",
+                "The oracle sees: A lifetime of deep, dark love."
+            ];
+            const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+            document.getElementById('fortune-text').innerText = random;
+        }
+
+        function startDance() {
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.7 },
+                colors: ['#800000', '#000000', '#ffffff']
+            });
+            alert("Salma, thank you for being my Midnight Rose. This date never has to end.");
+        }
+    </script>
+</body>
+</html>
